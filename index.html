@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teste AIP – Interesses Profissionais | Lívia Melo Psicóloga</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@300;400;700&display=swap');
+
+:root {
+–navy: #1a2e4a;
+–navy-light: #243d60;
+–gold: #b8922a;
+–gold-light: #d4a843;
+–white: #ffffff;
+–cream: #fdf9f3;
+–gray: #f4f1ec;
+–text: #2c2c2c;
+–text-light: #666;
+–c1: #e07b39;
+–c2: #27ae60;
+–c3: #3a7dc9;
+–c4: #e74c3c;
+–c5: #9b59b6;
+–c6: #16a085;
+}
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: ‘Lato’, sans-serif;
+background: var(–cream);
+color: var(–text);
+min-height: 100vh;
+}
+
+.header {
+background: var(–navy);
+padding: 18px 24px;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 2px;
+position: relative;
+overflow: hidden;
+}
+.header::after {
+content: ‘’;
+position: absolute;
+bottom: 0; left: 0; right: 0;
+height: 3px;
+background: linear-gradient(90deg, transparent, var(–gold), transparent);
+}
+.header-name { font-family: ‘Cormorant Garamond’, serif; font-style: italic; font-weight: 600; font-size: 1.15rem; color: var(–gold); letter-spacing: 0.04em; }
+.header-crp { font-size: 0.68rem; color: rgba(255,255,255,0.55); letter-spacing: 0.08em; text-transform: uppercase; }
+.header-instagram { font-size: 0.72rem; color: rgba(255,255,255,0.4); margin-top: 1px; }
+
+.hero {
+background: linear-gradient(135deg, var(–navy) 0%, var(–navy-light) 100%);
+padding: 42px 24px 36px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.hero::before { content: ‘🎯’; font-size: 4.5rem; position: absolute; top: -8px; right: -10px; opacity: 0.06; }
+.hero-badge { display: inline-block; background: rgba(184,146,42,0.18); border: 1px solid rgba(184,146,42,0.4); color: var(–gold-light); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 16px; font-weight: 700; }
+.hero h1 { font-family: ‘Cormorant Garamond’, serif; font-style: italic; font-weight: 600; font-size: 1.75rem; color: var(–white); line-height: 1.25; margin-bottom: 10px; }
+.hero p { color: rgba(255,255,255,0.62); font-size: 0.84rem; font-weight: 300; line-height: 1.6; max-width: 320px; margin: 0 auto 20px; }
+.hero-meta { display: flex; justify-content: center; gap: 18px; font-size: 0.72rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.06em; }
+.hero-meta span { display: flex; align-items: center; gap: 5px; }
+
+.progress-bar-wrap { background: var(–navy); padding: 14px 20px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.18); }
+.progress-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+.progress-label { font-size: 0.7rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.07em; }
+.progress-count { font-size: 0.75rem; color: var(–gold); font-weight: 700; }
+.progress-track { height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(–gold), var(–gold-light)); border-radius: 2px; transition: width 0.4s ease; width: 0%; }
+
+.intro-card { margin: 20px 16px; background: var(–white); border-radius: 12px; padding: 22px 20px; border-left: 4px solid var(–gold); box-shadow: 0 2px 12px rgba(26,46,74,0.07); }
+.intro-card h3 { font-family: ‘Cormorant Garamond’, serif; font-style: italic; font-size: 1.05rem; color: var(–navy); margin-bottom: 10px; }
+.intro-card p { font-size: 0.82rem; color: var(–text-light); line-height: 1.65; margin-bottom: 8px; }
+.scale-legend { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 14px; }
+.scale-item { text-align: center; background: var(–gray); border-radius: 8px; padding: 7px 4px; }
+.scale-num { display: block; font-size: 1.05rem; font-weight: 700; color: var(–navy); }
+.scale-desc { display: block; font-size: 0.58rem; color: var(–text-light); line-height: 1.2; margin-top: 2px; }
+
+.section-header { display: flex; align-items: center; gap: 12px; padding: 20px 16px 8px; }
+.section-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.section-info h2 { font-family: ‘Cormorant Garamond’, serif; font-style: italic; font-size: 1.05rem; font-weight: 600; }
+.section-info p { font-size: 0.7rem; color: var(–text-light); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.sec-1 .section-icon { background: rgba(224,123,57,0.12); color: var(–c1); }
+.sec-1 .section-info h2 { color: var(–c1); }
+.sec-2 .section-icon { background: rgba(39,174,96,0.12); color: var(–c2); }
+.sec-2 .section-info h2 { color: var(–c2); }
+.sec-3 .section-icon { background: rgba(58,125,201,0.12); color: var(–c3); }
+.sec-3 .section-info h2 { color: var(–c3); }
+.sec-4 .section-icon { background: rgba(231,76,60,0.12); color: var(–c4); }
+.sec-4 .section-info h2 { color: var(–c4); }
+.sec-5 .section-icon { background: rgba(155,89,182,0.12); color: var(–c5); }
+.sec-5 .section-info h2 { color: var(–c5); }
+.sec-6 .section-icon { background: rgba(22,160,133,0.12); color: var(–c6); }
+.sec-6 .section-info h2 { color: var(–c6); }
+
+.questions-block { padding: 0 16px 8px; display: flex; flex-direction: column; gap: 10px; }
+.q-card { background: var(–white); border-radius: 12px; padding: 16px; box-shadow: 0 1px 8px rgba(26,46,74,0.06); transition: box-shadow 0.2s; }
+.q-card.answered { box-shadow: 0 1px 8px rgba(26,46,74,0.03); }
+.q-text { font-size: 0.87rem; color: var(–text); line-height: 1.5; margin-bottom: 12px; font-weight: 400; }
+.q-num { font-size: 0.65rem; color: var(–text-light); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+.options-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.opt-btn { background: var(–gray); border: 2px solid transparent; border-radius: 8px; padding: 8px 4px; cursor: pointer; text-align: center; transition: all 0.18s ease; -webkit-tap-highlight-color: transparent; }
+.opt-btn .opt-num { display: block; font-size: 1rem; font-weight: 700; color: var(–navy); margin-bottom: 2px; }
+.opt-btn .opt-label { display: block; font-size: 0.52rem; color: var(–text-light); line-height: 1.2; }
+.opt-btn:hover { background: #ede9e0; }
+
+.sec-1 .opt-btn.selected { background: rgba(224,123,57,0.12); border-color: var(–c1); }
+.sec-1 .opt-btn.selected .opt-num { color: var(–c1); }
+.sec-2 .opt-btn.selected { background: rgba(39,174,96,0.12); border-color: var(–c2); }
+.sec-2 .opt-btn.selected .opt-num { color: var(–c2); }
+.sec-3 .opt-btn.selected { background: rgba(58,125,201,0.12); border-color: var(–c3); }
+.sec-3 .opt-btn.selected .opt-num { color: var(–c3); }
+.sec-4 .opt-btn.selected { background: rgba(231,76,60,0.12); border-color: var(–c4); }
+.sec-4 .opt-btn.selected .opt-num { color: var(–c4); }
+.sec-5 .opt-btn.selected { background: rgba(155,89,182,0.12); border-color: var(–c5); }
+.sec-5 .opt-btn.selected .opt-num { color: var(–c5); }
+.sec-6 .opt-btn.selected { background: rgba(22,160,133,0.12); border-color: var(–c6); }
+.sec-6 .opt-btn.selected .opt-num { color: var(–c6); }
+
+.submit-wrap { padding: 28px 16px 16px; }
+.submit-btn { width: 100%; background: var(–navy); color: var(–white); border: none; border-radius: 12px; padding: 17px; font-family: ‘Cormorant Garamond’, serif; font-style: italic; font-size: 1.15rem; font-weight: 600; cursor: pointer; transition: all 0.25s; position: relative; overflow: hidden; letter-spacing: 0.02em; }
+.submit-btn::after { content: ‘’; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(–gold), transparent); }
+.submit-btn:hover { background: var(–navy-light); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(26,46,74,0.25); }
+.warning-text { text-align: center; font-size: 0.72rem; color: #c0392b; margin-top: 10px; display: none; }
+
+#resultSection { display: none; }
+.result-hero { background: linear-gradient(135deg, var(–navy) 0%, var(–navy-light) 100%); padding: 40px 20px 32px; text-align: center; }
+.result-hero-icon { font-size: 3rem; margin-bottom: 12px; }
+.result-hero h2 { font-family: ‘Cormorant Garamond’, serif; font-style: italic; font-size: 1.5rem; color: var(–white); margin-bottom: 8px; }
+.result-hero p { font-size: 0.82rem; color: rgba(255,255,255,0.55); font-weight: 300; }
+
+.top-areas-display { margin: 20px 16px; background: var(–white); border-radius: 14px; padding: 24px 20px; text-align: center; box-shadow: 0 4px 20px rgba(26,46,74,0.1); border-top: 4px solid var(–gold); }
+.code-label { font-size: 0.68rem; color: var(–text-light); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; }
+.top-areas-row { display: flex; flex-direction: column; gap: 10px; }
+.top-area-chip { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 10px; border: 2px solid; }
+.top-area-rank { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; opacity: 0.7; min-width: 60px; text-align: left; }
+.top-area-emoji { font-size: 1.3rem; }
+.top-area-name { font-family: ‘Cormorant Garamond’, serif; font-style: italic; font-size: 1.1rem; font-weight: 600; flex: 1; text-align: left; }
+.top-area-pts { font-size: 0.78rem; font-weight: 700; opacity: 0.8; }
+
+.scores-card { margin: 0 16px 16px; background: var(–white); border-radius: 14px; padding: 20px 18px; box-shadow: 0 2px 12px rgba(26,46,74,0.07); }
+.scores-card h3 { font-family: ‘Cormorant Garamond’, serif; font-style: italic; font-size: 1rem; color: var(–navy); margin-bottom: 16px; }
+.score-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.score-dim-label { width: 110px; font-size: 0.72rem; font-weight: 700; flex-shrink: 0; line-height: 1.3; }
+.score-track { flex: 1; height: 10px; background: var(–gray); border-radius: 5px; overflow: hidden; }
+.score-fill { height: 100%; border-radius: 5px; transition: width 0.7s ease; }
+.score-value { font-size: 0.75rem; font-weight: 700; width: 30px; text-align: right; flex-shrink: 0; }
+
+.profile-card { margin: 0 16px 16px; background: var(–white); border-radius: 14px; padding: 22px 18px; box-shadow: 0 2px 12px rgba(26,46,74,0.07); }
+.profile-card h3 { font-family: ‘Cormorant Garamond’, serif; font-style: italic; font-size: 1rem; color: var(–navy); margin-bottom: 16px; }
+.dim-desc-list { display: flex; flex-direction: column; gap: 14px; }
+.dim-desc-item { padding: 16px; border-radius: 10px; border-left: 4px solid; }
+.dim-desc-item .dim-title { font-size: 0.84rem; font-weight: 700; margin-bottom: 6px; }
+.dim-desc-item .dim-text { font-size: 0.8rem; color: var(–text-light); line-height: 1.6; }
+.dim-desc-item .careers-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.career-tag { font-size: 0.65rem; padding: 4px 9px; border-radius: 20px; font-weight: 700; border: 1px solid; }
+
+.cta-card { margin: 0 16px 20px; background: var(–navy); border-radius: 14px; padding: 24px 20px; text-align: center; position: relative; overflow: hidden; }
+.cta-card::after { content: ‘’; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(–gold), transparent); }
+.cta-card h3 { font-family: ‘Cormorant Garamond’, serif; font-style: italic; font-size: 1.15rem; color: var(–white); margin-bottom: 8px; }
+.cta-card p { font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.55; margin-bottom: 18px; }
+.cta-btn { display: block; background: var(–gold); color: var(–white); text-decoration: none; border-radius: 10px; padding: 14px; font-weight: 700; font-size: 0.9rem; transition: all 0.2s; margin-bottom: 10px; }
+.cta-btn:hover { background: var(–gold-light); transform: translateY(-1px); }
+.cta-sub { font-size: 0.68rem; color: rgba(255,255,255,0.35); }
+
+.disclaimer { margin: 0 16px 24px; background: rgba(26,46,74,0.05); border-radius: 10px; padding: 14px; font-size: 0.72rem; color: var(–text-light); line-height: 1.6; text-align: center; }
+
+.footer { background: var(–navy); padding: 16px; text-align: center; }
+.footer p { font-size: 0.65rem; color: rgba(255,255,255,0.35); line-height: 1.7; }
+.footer .footer-gold { color: var(–gold); }
+
+@media (max-width: 360px) {
+.options-row { gap: 4px; }
+.opt-btn { padding: 7px 2px; }
+.opt-btn .opt-label { font-size: 0.48rem; }
+.score-dim-label { width: 90px; font-size: 0.65rem; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="header">
+  <div class="header-name">Lívia Melo Psicóloga</div>
+  <div class="header-crp">CRP 11-04802</div>
+  <div class="header-instagram">@psi_liviamelo</div>
+</div>
+
+<div id="quizSection">
+
+  <div class="hero">
+    <div class="hero-badge">Interesses Profissionais</div>
+    <h1>O que você<br>realmente quer fazer?</h1>
+    <p>Descubra as áreas de maior interesse profissional com base em atividades reais do cotidiano de trabalho.</p>
+    <div class="hero-meta">
+      <span>🎯 72 questões</span>
+      <span>⏱ 8 min</span>
+      <span>📊 6 áreas</span>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-info">
+      <span class="progress-label">Progresso</span>
+      <span class="progress-count" id="progressCount">0 / 72</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="intro-card">
+    <h3>Como responder?</h3>
+    <p>Marque de 0 a 4 o quanto você teria interesse em realizar cada atividade. Responda pelo que você sente, não pelo que acha que deveria sentir.</p>
+    <div class="scale-legend">
+      <div class="scale-item"><span class="scale-num">0</span><span class="scale-desc">Nenhum interesse</span></div>
+      <div class="scale-item"><span class="scale-num">1</span><span class="scale-desc">Pouco interesse</span></div>
+      <div class="scale-item"><span class="scale-num">2</span><span class="scale-desc">Interesse moderado</span></div>
+      <div class="scale-item"><span class="scale-num">3</span><span class="scale-desc">Muito interesse</span></div>
+      <div class="scale-item"><span class="scale-num">4</span><span class="scale-desc">Faria com prazer</span></div>
+    </div>
+  </div>
+
+  <!-- BLOCO 1 -->
+
+  <div class="section-header sec-1">
+    <div class="section-icon">💼</div>
+    <div class="section-info">
+      <p>Área 1 de 6</p>
+      <h2>Negócios / Empreendedorismo</h2>
+    </div>
+  </div>
+  <div class="questions-block sec-1" data-dim="1" id="block1"></div>
+
+  <!-- BLOCO 2 -->
+
+  <div class="section-header sec-2">
+    <div class="section-icon">🤝</div>
+    <div class="section-info">
+      <p>Área 2 de 6</p>
+      <h2>Saúde / Cuidado / Desenvolvimento Humano</h2>
+    </div>
+  </div>
+  <div class="questions-block sec-2" data-dim="2" id="block2"></div>
+
+  <!-- BLOCO 3 -->
+
+  <div class="section-header sec-3">
+    <div class="section-icon">📣</div>
+    <div class="section-info">
+      <p>Área 3 de 6</p>
+      <h2>Comunicação / Marketing / Influência</h2>
+    </div>
+  </div>
+  <div class="questions-block sec-3" data-dim="3" id="block3"></div>
+
+  <!-- BLOCO 4 -->
+
+  <div class="section-header sec-4">
+    <div class="section-icon">⚡</div>
+    <div class="section-info">
+      <p>Área 4 de 6</p>
+      <h2>Operação / Execução / Dinâmica</h2>
+    </div>
+  </div>
+  <div class="questions-block sec-4" data-dim="4" id="block4"></div>
+
+  <!-- BLOCO 5 -->
+
+  <div class="section-header sec-5">
+    <div class="section-icon">💡</div>
+    <div class="section-info">
+      <p>Área 5 de 6</p>
+      <h2>Criativo / Inovação / Ideias</h2>
+    </div>
+  </div>
+  <div class="questions-block sec-5" data-dim="5" id="block5"></div>
+
+  <!-- BLOCO 6 -->
+
+  <div class="section-header sec-6">
+    <div class="section-icon">📊</div>
+    <div class="section-info">
+      <p>Área 6 de 6</p>
+      <h2>Organização / Controle / Estrutura</h2>
+    </div>
+  </div>
+  <div class="questions-block sec-6" data-dim="6" id="block6"></div>
+
+  <div class="submit-wrap">
+    <button class="submit-btn" id="submitBtn" onclick="calcular()">
+      Ver meus Interesses Profissionais
+    </button>
+    <p class="warning-text" id="warningText">Por favor, responda todas as 72 questões antes de continuar.</p>
+  </div>
+
+</div>
+
+<!-- RESULTADO -->
+
+<div id="resultSection">
+
+  <div class="result-hero">
+    <div class="result-hero-icon">🎯</div>
+    <h2>Seus Interesses Profissionais</h2>
+    <p>Avaliação de Interesses Profissionais (AIP)</p>
+  </div>
+
+  <div class="top-areas-display">
+    <div class="code-label">Suas 3 maiores áreas de interesse</div>
+    <div class="top-areas-row" id="topAreasRow"></div>
+  </div>
+
+  <div class="scores-card">
+    <h3>Distribuição completa dos interesses</h3>
+    <div id="scoresBars"></div>
+  </div>
+
+  <div class="profile-card">
+    <h3>O que cada área revela sobre você</h3>
+    <div class="dim-desc-list" id="dimDescList"></div>
+  </div>
+
+  <div class="profile-card" id="interpretationCard">
+    <h3>Leitura do seu perfil</h3>
+    <div id="interpretationText" style="font-size:0.84rem; color:var(--text-light); line-height:1.75;"></div>
+  </div>
+
+  <div class="cta-card">
+    <h3>Esse resultado gerou reflexão?</h3>
+    <p>Interesses profissionais revelam muito sobre o que nos move, e às vezes também sobre conflitos que ainda não foram nomeados. Uma conversa pode transformar esse mapa em clareza e direção real.</p>
+    <a class="cta-btn" href="https://wa.me/5585999999999?text=Ol%C3%A1%2C+fiz+o+teste+AIP+e+gostaria+de+conversar+sobre+meu+resultado." target="_blank">
+      💬 Quero conversar sobre meu resultado
+    </a>
+    <p class="cta-sub">Atendimento presencial e online · Fortaleza-CE</p>
+  </div>
+
+  <div class="disclaimer">
+    Este instrumento tem caráter informativo e de autoconhecimento. Não substitui avaliação psicológica formal ou processo de orientação vocacional/profissional conduzido por psicólogo habilitado.
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>
+    <span class="footer-gold">Lívia Melo Psicóloga</span><br>
+    CRP 11-04802 · @psi_liviamelo<br>
+    Psicoterapia · Avaliação Neuropsicológica · Supervisão Clínica
+  </p>
+</div>
+
+<script>
+const BLOCKS = {
+  1: {
+    name: 'Negócios / Empreendedorismo',
+    emoji: '💼',
+    color: '#e07b39',
+    bg: 'rgba(224,123,57,0.08)',
+    items: [
+      'Criar um negócio próprio',
+      'Identificar oportunidades de ganho financeiro',
+      'Trabalhar com metas e resultados',
+      'Tomar decisões importantes em uma empresa',
+      'Negociar valores, contratos ou parcerias',
+      'Gerenciar pessoas ou equipes',
+      'Expandir um negócio já existente',
+      'Resolver problemas financeiros de uma empresa',
+      'Assumir riscos para crescer profissionalmente',
+      'Trabalhar com comissões ou ganhos variáveis',
+      'Desenvolver estratégias para aumentar lucro',
+      'Liderar projetos ou iniciativas'
+    ],
+    desc: 'Você tem forte interesse por criação, liderança e expansão. O universo dos negócios ativa sua energia, seja pela autonomia, pelos desafios ou pela possibilidade de construir algo com impacto real. Esse perfil aponta para uma necessidade de protagonismo que precisa de espaço para se desenvolver.',
+    careers: ['Empreendedorismo', 'Gestão Empresarial', 'Vendas Estratégicas', 'Consultoria', 'Liderança Corporativa', 'Negócios Digitais']
+  },
+  2: {
+    name: 'Saúde / Cuidado / Desenvolvimento Humano',
+    emoji: '🤝',
+    color: '#27ae60',
+    bg: 'rgba(39,174,96,0.08)',
+    items: [
+      'Ajudar pessoas a resolver problemas emocionais',
+      'Ouvir e orientar alguém em dificuldade',
+      'Trabalhar com desenvolvimento pessoal',
+      'Ajudar pessoas a melhorar qualidade de vida',
+      'Trabalhar com saúde mental ou bem-estar',
+      'Apoiar alguém em momentos difíceis',
+      'Ensinar hábitos saudáveis',
+      'Trabalhar com escuta ativa',
+      'Ajudar pessoas a tomarem decisões importantes',
+      'Trabalhar com aconselhamento ou orientação',
+      'Promover mudanças positivas na vida das pessoas',
+      'Trabalhar com grupos ou atendimentos individuais'
+    ],
+    desc: 'Você encontra sentido genuíno no contato humano e na possibilidade de contribuir com o bem-estar de outras pessoas. Esse não é um interesse superficial — é uma orientação de valor. Quando esse campo é ignorado na escolha profissional, o trabalho frequentemente parece vazio, mesmo que traga estabilidade financeira.',
+    careers: ['Psicologia', 'Coaching', 'Recursos Humanos', 'Educação', 'Saúde', 'Desenvolvimento Humano', 'Assistência Social']
+  },
+  3: {
+    name: 'Comunicação / Marketing / Influência',
+    emoji: '📣',
+    color: '#3a7dc9',
+    bg: 'rgba(58,125,201,0.08)',
+    items: [
+      'Criar conteúdo para redes sociais',
+      'Falar em público ou se apresentar',
+      'Convencer ou influenciar pessoas',
+      'Trabalhar com vendas',
+      'Criar campanhas ou estratégias de marketing',
+      'Produzir vídeos, textos ou materiais digitais',
+      'Trabalhar com imagem pessoal ou posicionamento',
+      'Apresentar ideias para outras pessoas',
+      'Trabalhar com redes sociais ou mídia digital',
+      'Negociar com clientes',
+      'Construir audiência ou seguidores',
+      'Trabalhar com publicidade ou propaganda'
+    ],
+    desc: 'Você tem interesse genuíno em comunicar, persuadir e criar presença. Esse campo mistura habilidade relacional com criatividade estratégica — uma combinação rara. A era digital abriu enormes possibilidades para quem tem esse perfil dominante, seja no marketing, na criação de conteúdo ou nas vendas consultivas.',
+    careers: ['Marketing Digital', 'Criação de Conteúdo', 'Publicidade', 'Comunicação', 'Vendas', 'Relações Públicas', 'Influência Digital']
+  },
+  4: {
+    name: 'Operação / Execução / Dinâmica',
+    emoji: '⚡',
+    color: '#e74c3c',
+    bg: 'rgba(231,76,60,0.08)',
+    items: [
+      'Resolver problemas práticos do dia a dia',
+      'Trabalhar em atividades que exigem ação constante',
+      'Trabalhar em ambientes dinâmicos',
+      'Dirigir ou se locomover durante o trabalho',
+      'Resolver imprevistos rapidamente',
+      'Trabalhar com logística ou organização prática',
+      'Executar tarefas operacionais',
+      'Trabalhar com serviços diretos ao cliente',
+      'Lidar com situações reais e imediatas',
+      'Trabalhar em campo (fora de escritório)',
+      'Trabalhar com rotinas ativas e movimentadas',
+      'Executar tarefas sem precisar planejar muito'
+    ],
+    desc: 'Você tem energia para a ação e se realiza em ambientes que exigem movimento, agilidade e resposta rápida. O escritório fixo e as tarefas repetitivas tendem a drenar sua energia. Esse perfil é muito valorizado em funções de campo, operações, serviços e ambientes de alta rotatividade e dinamismo.',
+    careers: ['Operações', 'Logística', 'Serviços', 'Saúde em Campo', 'Atendimento', 'Trabalho Técnico', 'Atividades Externas']
+  },
+  5: {
+    name: 'Criativo / Inovação / Ideias',
+    emoji: '💡',
+    color: '#9b59b6',
+    bg: 'rgba(155,89,182,0.08)',
+    items: [
+      'Criar projetos do zero',
+      'Pensar em soluções diferentes para problemas',
+      'Trabalhar com liberdade e autonomia',
+      'Criar algo novo constantemente',
+      'Trabalhar sem regras muito rígidas',
+      'Desenvolver ideias inovadoras',
+      'Trabalhar com design, estética ou criação',
+      'Resolver problemas de forma criativa',
+      'Pensar fora do padrão',
+      'Trabalhar com inovação',
+      'Misturar diferentes ideias para criar algo novo',
+      'Trabalhar com projetos autorais'
+    ],
+    desc: 'Você é movido pela novidade, pela liberdade criativa e pela possibilidade de fazer diferente. Ambientes muito engessados e hierárquicos tendem a gerar insatisfação crônica nesse perfil. O desafio é encontrar estruturas que valorizem a criatividade sem sufocar a autonomia necessária para produzir seu melhor.',
+    careers: ['Design', 'Inovação', 'Arquitetura', 'Startups', 'Produção Cultural', 'Tecnologia Criativa', 'Projetos Autorais']
+  },
+  6: {
+    name: 'Organização / Controle / Estrutura',
+    emoji: '📊',
+    color: '#16a085',
+    bg: 'rgba(22,160,133,0.08)',
+    items: [
+      'Trabalhar com números ou finanças',
+      'Organizar processos ou rotinas',
+      'Controlar dados ou informações',
+      'Trabalhar com planejamento',
+      'Seguir regras e padrões',
+      'Trabalhar com planilhas ou sistemas',
+      'Criar métodos ou processos organizados',
+      'Analisar resultados e desempenho',
+      'Trabalhar com controle financeiro',
+      'Organizar tarefas e cronogramas',
+      'Trabalhar com precisão e detalhes',
+      'Estruturar projetos de forma organizada'
+    ],
+    desc: 'Você tem aptidão e interesse por ordem, precisão e controle. Em ambientes caóticos e sem processos claros, sua energia tende a se dissipar. Esse perfil é a espinha dorsal de qualquer operação bem-sucedida — sem ele, as boas ideias raramente saem do papel.',
+    careers: ['Finanças', 'Contabilidade', 'Administração', 'Controladoria', 'Gestão de Processos', 'Análise de Dados', 'Compliance']
+  }
+};
+
+const answers = new Array(72).fill(null);
+let globalQ = 0;
+
+// Build questions dynamically
+Object.entries(BLOCKS).forEach(([dim, data]) => {
+  const block = document.getElementById('block' + dim);
+  const secClass = 'sec-' + dim;
+  data.items.forEach((text, i) => {
+    const qIndex = globalQ;
+    const localNum = (parseInt(dim) - 1) * 12 + i + 1;
+    block.innerHTML += `
+      <div class="q-card" data-q="${qIndex}">
+        <div class="q-num">Questão ${localNum}</div>
+        <div class="q-text">${text}</div>
+        <div class="options-row">
+          <button class="opt-btn" data-val="0"><span class="opt-num">0</span><span class="opt-label">Nenhum</span></button>
+          <button class="opt-btn" data-val="1"><span class="opt-num">1</span><span class="opt-label">Pouco</span></button>
+          <button class="opt-btn" data-val="2"><span class="opt-num">2</span><span class="opt-label">Moderado</span></button>
+          <button class="opt-btn" data-val="3"><span class="opt-num">3</span><span class="opt-label">Muito</span></button>
+          <button class="opt-btn" data-val="4"><span class="opt-num">4</span><span class="opt-label">Com prazer</span></button>
+        </div>
+      </div>
+    `;
+    globalQ++;
+  });
+});
+
+// Bind click events
+document.querySelectorAll('.q-card').forEach(card => {
+  const q = parseInt(card.dataset.q);
+  card.querySelectorAll('.opt-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      card.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      answers[q] = parseInt(btn.dataset.val);
+      card.classList.add('answered');
+      updateProgress();
+    });
+  });
+});
+
+function updateProgress() {
+  const answered = answers.filter(a => a !== null).length;
+  document.getElementById('progressCount').textContent = answered + ' / 72';
+  document.getElementById('progressFill').style.width = (answered / 72 * 100) + '%';
+}
+
+function calcular() {
+  const missing = answers.filter(a => a === null).length;
+  if (missing > 0) {
+    document.getElementById('warningText').style.display = 'block';
+    for (let i = 0; i < 72; i++) {
+      if (answers[i] === null) {
+        document.querySelector('[data-q="' + i + '"]').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        break;
+      }
+    }
+    return;
+  }
+  document.getElementById('warningText').style.display = 'none';
+
+  // Calculate scores
+  const scores = {};
+  Object.keys(BLOCKS).forEach(dim => {
+    const start = (parseInt(dim) - 1) * 12;
+    scores[dim] = answers.slice(start, start + 12).reduce((s, v) => s + v, 0);
+  });
+
+  const maxScore = 48;
+  const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const top3 = sorted.slice(0, 3).map(s => s[0]);
+
+  // Top areas row
+  const rankLabels = ['1ª Área', '2ª Área', '3ª Área'];
+  const topHtml = top3.map((dim, i) => {
+    const d = BLOCKS[dim];
+    return `
+      <div class="top-area-chip" style="border-color:${d.color}; background:${d.bg};">
+        <span class="top-area-rank" style="color:${d.color}">${rankLabels[i]}</span>
+        <span class="top-area-emoji">${d.emoji}</span>
+        <span class="top-area-name" style="color:${d.color}">${d.name}</span>
+        <span class="top-area-pts" style="color:${d.color}">${scores[dim]}pts</span>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('topAreasRow').innerHTML = topHtml;
+
+  // Score bars
+  const barsHtml = sorted.map(([dim, score]) => {
+    const d = BLOCKS[dim];
+    const pct = (score / maxScore * 100).toFixed(1);
+    return `
+      <div class="score-bar-row">
+        <div class="score-dim-label" style="color:${d.color}">${d.emoji} ${d.name.split(' / ')[0]}</div>
+        <div class="score-track">
+          <div class="score-fill" style="width:${pct}%; background:${d.color};"></div>
+        </div>
+        <div class="score-value" style="color:${d.color}">${score}</div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('scoresBars').innerHTML = barsHtml;
+
+  // Descriptions
+  const descHtml = top3.map(dim => {
+    const d = BLOCKS[dim];
+    const careerTags = d.careers.map(c => `<span class="career-tag" style="color:${d.color}; border-color:${d.color}; background:${d.bg};">${c}</span>`).join('');
+    return `
+      <div class="dim-desc-item" style="border-color:${d.color}; background:${d.bg};">
+        <div class="dim-title" style="color:${d.color}">${d.emoji} ${d.name}</div>
+        <div class="dim-text">${d.desc}</div>
+        <div class="careers-row">${careerTags}</div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('dimDescList').innerHTML = descHtml;
+
+  // Interpretation
+  const top1 = BLOCKS[top3[0]];
+  const top2 = BLOCKS[top3[1]];
+  const top3name = BLOCKS[top3[2]];
+
+  const maxPts = Math.max(...Object.values(scores));
+  const minPts = Math.min(...Object.values(scores));
+  const range = maxPts - minPts;
+  let profileNature = range < 15
+    ? 'Seu perfil apresenta interesses distribuídos de forma relativamente equilibrada entre as áreas. Isso pode indicar versatilidade real, mas também pode refletir uma fase de transição onde ainda não houve clareza sobre o que traz mais satisfação.'
+    : 'Seu perfil apresenta interesses claramente concentrados em algumas áreas, o que geralmente facilita a identificação de caminhos profissionais com maior potencial de realização.';
+
+  const interp = `
+    <strong style="color:var(--navy)">A combinação ${top1.emoji} ${top1.name.split('/')[0].trim()} + ${top2.emoji} ${top2.name.split('/')[0].trim()} + ${top3name.emoji} ${top3name.name.split('/')[0].trim()}</strong>
+    forma um perfil único e diz muito sobre o que faz sentido para você profissionalmente.<br><br>
+    ${profileNature}<br><br>
+    Interesses profissionais não são apenas preferências — eles revelam onde está sua energia, sua motivação intrínseca e, frequentemente, onde está seu maior potencial de desempenho. Quando há alinhamento entre os interesses e o que se faz no dia a dia, o trabalho deixa de parecer um peso e começa a ter significado.<br><br>
+    <em style="color:var(--text)">A pergunta que fica: quanto do seu tempo atual você dedica às atividades que ficaram no topo desse resultado?</em>
+  `;
+  document.getElementById('interpretationText').innerHTML = interp;
+
+  document.getElementById('quizSection').style.display = 'none';
+  document.getElementById('resultSection').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
